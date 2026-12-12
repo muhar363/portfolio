@@ -1,5 +1,6 @@
 import React, { useState, useCallback, useRef } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
+import { SpacedWords, ClipReveal, ParticleMorphNumber, FlyChip, useTypewriter, CylinderTilt } from './motion';
 
 /* ─── KyioAPI code preview ─── */
 const codeSnippets = {
@@ -26,19 +27,94 @@ const externalLinkIcon = (
 );
 
 /* ─── Project data ─── */
+// Category counts are real, from GET /api/v2/all on 12 Dec 2026 (422 total,
+// 13 categories). Do not edit without re-checking live.
 const kyioCategories = [
-  { label: 'AI', count: '15+', desc: 'GPT, Llama, Gemini' },
-  { label: 'Download', count: '20+', desc: 'YT, TT, IG, FB' },
-  { label: 'Stalk', count: '12+', desc: 'TikTok, Instagram' },
-  { label: 'Tools', count: '30+', desc: 'Maker, Search, Info' },
+  { label: 'AI', count: '103', desc: 'GPT, Llama, Gemini' },
+  { label: 'Tools', count: '86', desc: 'Maker, Search, Info' },
+  { label: 'Downloader', count: '62', desc: 'YT, TT, IG, FB' },
+  { label: 'Search', count: '57', desc: 'Web, Images, Video' },
 ];
 
 const gistifyFeatures = [
-  { icon: '⬚', label: 'Multi-File Snippets' },
-  { icon: '⟳', label: 'GitHub Gist Sync' },
-  { icon: '◈', label: 'Verified Profiles' },
-  { icon: '▣', label: 'Syntax Highlighting' },
+  { icon: 'file', label: 'Multi-File Snippets' },
+  { icon: 'sync', label: 'GitHub Gist Sync' },
+  { icon: 'verified', label: 'Verified Profiles' },
+  { icon: 'code', label: 'Syntax Highlighting' },
 ];
+
+const wabyFeatures = [
+  { icon: 'key', label: 'Pairing Code 8 Digit' },
+  { icon: 'layers', label: 'Multi-Session' },
+  { icon: 'qr', label: 'Pembayaran QRIS' },
+  { icon: 'bolt', label: 'Sub-Bot Mandiri' },
+];
+
+// Small inline icons, each relevant to its label (no generic sparkles).
+const FeatureIcon: React.FC<{ name: string }> = ({ name }) => {
+  const common = 'w-5 h-5 text-accent';
+  switch (name) {
+    case 'file':
+      return (
+        <svg aria-hidden="true" className={common} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <polyline points="14 2 14 8 20 8" />
+        </svg>
+      );
+    case 'sync':
+      return (
+        <svg aria-hidden="true" className={common} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+          <polyline points="21 3 21 9 15 9" />
+        </svg>
+      );
+    case 'verified':
+      return (
+        <svg aria-hidden="true" className={common} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+          <polyline points="22 4 12 14.01 9 11.01" />
+        </svg>
+      );
+    case 'code':
+      return (
+        <svg aria-hidden="true" className={common} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <polyline points="16 18 22 12 16 6" />
+          <polyline points="8 6 2 12 8 18" />
+        </svg>
+      );
+    case 'key':
+      return (
+        <svg aria-hidden="true" className={common} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="7.5" cy="15.5" r="4.5" />
+          <path d="M11 12 21 2" />
+          <path d="M15 8l3 3" />
+        </svg>
+      );
+    case 'layers':
+      return (
+        <svg aria-hidden="true" className={common} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <polygon points="12 2 2 7 12 12 22 7 12 2" />
+          <polyline points="2 17 12 22 22 17" />
+          <polyline points="2 12 12 17 22 12" />
+        </svg>
+      );
+    case 'qr':
+      return (
+        <svg aria-hidden="true" className={common} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="3" y="3" width="7" height="7" />
+          <rect x="14" y="3" width="7" height="7" />
+          <rect x="3" y="14" width="7" height="7" />
+          <path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M21 21v.01" />
+        </svg>
+      );
+    default:
+      return (
+        <svg aria-hidden="true" className={common} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+        </svg>
+      );
+  }
+};
 
 /* ─── Tactile 3D Tilt & Touch Spotlight Wrapper ─── */
 export const InteractiveSpotlightCard: React.FC<{
@@ -117,6 +193,12 @@ export const InteractiveSpotlightCard: React.FC<{
 const CodeShowcase: React.FC = () => {
   const [activeTab, setActiveTab] = useState<CodeLanguage>('curl');
   const [copyState, setCopyState] = useState<CopyState>('idle');
+  const [fly, setFly] = useState<null | { from: { x: number; y: number }; to: { x: number; y: number } }>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const copyBtnRef = useRef<HTMLButtonElement>(null);
+  const okRef = useRef<HTMLSpanElement>(null);
+  const inView = useInView(boxRef, { once: true, margin: '-10% 0px' });
+  const typedCurl = useTypewriter(codeSnippets.curl, inView);
 
   const handleCopy = useCallback(async () => {
     const snippet = codeSnippets[activeTab];
@@ -135,6 +217,14 @@ const CodeShowcase: React.FC = () => {
         document.body.removeChild(textArea);
       }
       setCopyState('copied');
+      const fromRect = copyBtnRef.current?.getBoundingClientRect();
+      const toRect = okRef.current?.getBoundingClientRect();
+      if (fromRect && toRect) {
+        setFly({
+          from: { x: fromRect.left + fromRect.width / 2, y: fromRect.top + fromRect.height / 2 },
+          to: { x: toRect.left + toRect.width / 2, y: toRect.top + toRect.height / 2 },
+        });
+      }
       setTimeout(() => setCopyState('idle'), 2000);
     } catch {
       setCopyState('failed');
@@ -142,8 +232,11 @@ const CodeShowcase: React.FC = () => {
     }
   }, [activeTab]);
 
+  const displayCode = activeTab === 'curl' ? typedCurl || codeSnippets.curl : codeSnippets[activeTab];
+
   return (
-    <div className="w-full lg:col-span-6">
+    <div ref={boxRef} className="w-full lg:col-span-6">
+      {fly && <FlyChip from={fly.from} to={fly.to} label="Disalin" onDone={() => setFly(null)} />}
       <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#050507] shadow-2xl transition-colors hover:border-white/20">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/5 bg-white/[0.02] px-4 py-3">
           <div className="flex items-center gap-1.5" role="tablist" aria-label="Bahasa kode contoh">
@@ -173,8 +266,10 @@ const CodeShowcase: React.FC = () => {
           </div>
 
           <button
+            ref={copyBtnRef}
             type="button"
             onClick={handleCopy}
+            aria-label="Salin contoh kode ke clipboard"
             className="interactive flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-mono text-white/60 transition-all hover:border-accent/40 hover:text-white active:scale-95 touch-manipulation"
           >
             {copyState === 'copied' ? (
@@ -198,13 +293,13 @@ const CodeShowcase: React.FC = () => {
 
         <div className="min-h-32 max-h-60 overflow-auto bg-black/85 p-4 font-mono text-xs leading-relaxed text-white/80">
           <pre className="whitespace-pre-wrap break-words sm:whitespace-pre">
-            <code>{codeSnippets[activeTab]}</code>
+            <code>{displayCode}</code>
           </pre>
         </div>
 
         <div className="border-t border-white/5 px-4 py-2 text-[10px] font-mono text-white/40 flex justify-between items-center">
           <span>{copyState === 'copied' ? '✓ Tersalin ke clipboard.' : 'Endpoint: /api/v2/ai/gpt-5-6-terra'}</span>
-          <span className="text-accent font-bold">200 OK</span>
+          <span ref={okRef} className="text-accent font-bold">200 OK</span>
         </div>
       </div>
     </div>
@@ -219,32 +314,40 @@ const Projects: React.FC = () => {
         <div className="mb-12 flex flex-col justify-between gap-6 sm:mb-16 md:mb-24 md:flex-row md:items-end sm:gap-8">
           <div>
             <span className="mb-3 block font-mono text-xs uppercase tracking-[0.3em] text-accent">Portfolio Highlights</span>
-            <h2 className="font-jakarta text-4xl font-black uppercase leading-none tracking-tighter text-white sm:text-6xl md:text-7xl lg:text-[8rem]">
-              FLAGSHIP <br /> <span className="text-accent">PROJECTS</span>
-            </h2>
+            <ClipReveal>
+              <h2 className="font-jakarta text-4xl font-black uppercase leading-none tracking-tighter text-white sm:text-6xl md:text-7xl lg:text-[8rem]">
+                <SpacedWords
+                  words={[{ t: 'FLAGSHIP' }, { t: 'PROJECTS', accent: true }]}
+                  wordClassName="text-white"
+                  accentClassName="text-accent"
+                />
+              </h2>
+            </ClipReveal>
           </div>
           <div className="max-w-md">
             <p className="text-base font-light leading-relaxed text-white/65 md:text-lg">
-              Two platforms I built and maintain: a high-throughput REST API gateway, and a developer code snippet platform.
+              Three platforms I built and maintain: a high-throughput REST API gateway, a developer code snippet platform, and a WhatsApp bot service.
             </p>
           </div>
         </div>
 
         {/* Project 1: KyioAPI Gateway */}
-        <InteractiveSpotlightCard className="group rounded-3xl border border-white/10 bg-[#0a0a0d] p-5 shadow-[0_0_50px_rgba(0,0,0,0.8)] sm:p-7 md:p-12 mb-8 active:scale-[0.99] touch-manipulation">
+        <CylinderTilt className="mb-8">
+        <InteractiveSpotlightCard className="group rounded-3xl border border-white/10 bg-[#0a0a0d] p-5 shadow-[0_0_50px_rgba(0,0,0,0.8)] sm:p-7 md:p-12 active:scale-[0.99] touch-manipulation">
           <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-accent/10 blur-[100px]" />
 
           <div className="relative z-10 grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="flex flex-col items-start gap-6 lg:col-span-6">
               <span className="rounded-full border border-accent/30 bg-accent/10 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-accent">
-                01 — API PLATFORM
+                01 / API PLATFORM
               </span>
 
               <div>
                 <h3 className="mb-3 font-space text-3xl font-bold tracking-tight text-white md:text-5xl">KyioAPI Gateway</h3>
                 <p className="text-sm font-light leading-relaxed text-white/65 md:text-base">
-                  REST API gateway with 250+ endpoints for AI, media downloading, stalking, and automation. Multi-engine fallback keeps it working when individual providers go down.
+                  REST API gateway with 422 endpoints across 13 categories for AI, media downloading, search, and automation. Provider fallback keeps it working when individual providers go down.
                 </p>
+                <p className="mt-2 text-[10px] font-mono text-white/40">* Jumlah endpoint live 12 Des 2026 via GET /api/v2/all.</p>
               </div>
 
               <div className="grid w-full grid-cols-2 gap-3 sm:grid-cols-4 lg:gap-3" aria-label="Kategori endpoint KyioAPI">
@@ -262,11 +365,13 @@ const Projects: React.FC = () => {
 
               <div className="grid w-full grid-cols-2 gap-4 border-t border-white/10 pt-5 sm:gap-6">
                 <div>
-                  <span className="block font-space text-2xl font-black text-white md:text-4xl">250+</span>
+                  <span className="block font-space text-2xl font-black text-white md:text-4xl">
+                    <ParticleMorphNumber value="422" />
+                  </span>
                   <span className="mt-1 block font-mono text-[10px] uppercase tracking-wider text-white/50">Active Endpoints</span>
                 </div>
                 <div>
-                  <span className="block font-space text-2xl font-black text-accent md:text-4xl">Multi-Engine</span>
+                  <span className="block font-space text-2xl font-black text-accent md:text-4xl">Provider Fallback</span>
                   <span className="mt-1 block font-mono text-[10px] uppercase tracking-wider text-white/50">Fallback Redundancy</span>
                 </div>
               </div>
@@ -277,7 +382,7 @@ const Projects: React.FC = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Buka KyioAPI Gateway di tab baru"
-                  className="interactive inline-flex min-h-11 items-center gap-2 rounded-xl bg-gradient-to-r from-[#00f2fe] to-[#4facfe] px-5 py-3 text-xs font-bold uppercase tracking-wider text-[#050505] transition duration-200 hover:brightness-110 active:scale-95 touch-manipulation"
+                  className="interactive inline-flex min-h-11 items-center gap-2 rounded-xl bg-accent px-5 py-3 text-xs font-bold uppercase tracking-wider text-[#050505] transition duration-200 hover:brightness-110 active:scale-95 touch-manipulation"
                 >
                   <span>Buka Gateway</span>
                   {externalLinkIcon}
@@ -289,8 +394,10 @@ const Projects: React.FC = () => {
             <CodeShowcase />
           </div>
         </InteractiveSpotlightCard>
+        </CylinderTilt>
 
         {/* Project 2: Gistify */}
+        <CylinderTilt className="mb-8">
         <InteractiveSpotlightCard className="group rounded-3xl border border-white/10 bg-[#0a0a0d] p-5 shadow-[0_0_50px_rgba(0,0,0,0.8)] sm:p-7 md:p-12 active:scale-[0.99] touch-manipulation">
           <div aria-hidden="true" className="pointer-events-none absolute -left-32 -bottom-32 h-96 w-96 rounded-full bg-accent/10 blur-[100px]" />
 
@@ -339,7 +446,7 @@ const Projects: React.FC = () => {
 
             <div className="flex flex-col items-start gap-6 lg:col-span-6 order-1 lg:order-2">
               <span className="rounded-full border border-accent/30 bg-accent/10 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-accent">
-                02 — CODE PLATFORM
+                02 / CODE PLATFORM
               </span>
 
               <div>
@@ -355,7 +462,7 @@ const Projects: React.FC = () => {
                     key={feat.label}
                     className="group/feat flex items-center gap-3 rounded-xl border border-white/5 bg-white/[0.02] p-3 transition-all hover:border-accent/30 hover:bg-white/[0.04] active:scale-95 touch-manipulation"
                   >
-                    <span className="text-lg text-accent">{feat.icon}</span>
+                    <FeatureIcon name={feat.icon} />
                     <span className="text-xs font-medium text-white/70 transition group-hover/feat:text-white">{feat.label}</span>
                   </div>
                 ))}
@@ -378,7 +485,7 @@ const Projects: React.FC = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Buka Gistify di tab baru"
-                  className="interactive inline-flex min-h-11 items-center gap-2 rounded-xl bg-gradient-to-r from-[#00f2fe] to-[#4facfe] px-5 py-3 text-xs font-bold uppercase tracking-wider text-[#050505] transition duration-200 hover:brightness-110 active:scale-95 touch-manipulation"
+                  className="interactive inline-flex min-h-11 items-center gap-2 rounded-xl bg-accent px-5 py-3 text-xs font-bold uppercase tracking-wider text-[#050505] transition duration-200 hover:brightness-110 active:scale-95 touch-manipulation"
                 >
                   <span>Buka Gistify</span>
                   {externalLinkIcon}
@@ -388,6 +495,99 @@ const Projects: React.FC = () => {
             </div>
           </div>
         </InteractiveSpotlightCard>
+        </CylinderTilt>
+
+        {/* Project 3: WabySoft */}
+        <CylinderTilt>
+        <InteractiveSpotlightCard className="group rounded-3xl border border-white/10 bg-[#0a0a0d] p-5 shadow-[0_0_50px_rgba(0,0,0,0.8)] sm:p-7 md:p-12 active:scale-[0.99] touch-manipulation">
+          <div aria-hidden="true" className="pointer-events-none absolute -right-32 -bottom-32 h-96 w-96 rounded-full bg-accent/10 blur-[100px]" />
+
+          <div className="relative z-10 grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-6 w-full order-2 lg:order-1">
+              <div className="bg-[#050507] border border-white/10 rounded-2xl overflow-hidden shadow-2xl transition-colors hover:border-white/20">
+                <div className="flex items-center justify-between gap-3 px-4 py-3 bg-white/[0.02] border-b border-white/5">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-[11px] font-black text-black">W</span>
+                    <div className="min-w-0">
+                      <p className="truncate text-xs font-bold text-white">WabySoft</p>
+                      <p className="text-[10px] font-mono text-white/40">Sub-bot WhatsApp</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex flex-col gap-3 p-4 text-sm leading-relaxed">
+                  <div className="max-w-[85%] self-end rounded-2xl rounded-br-sm bg-accent px-3.5 py-2.5 font-mono text-xs text-black">
+                    .menu
+                  </div>
+                  <div className="max-w-[90%] rounded-2xl rounded-bl-sm bg-white/[0.06] px-3.5 py-2.5 text-xs text-white/80">
+                    Halo! Saya WabySoft, bot WhatsApp kamu.
+                    <span className="mt-1.5 block text-white/50">JadiBot · Pairing code · QRIS</span>
+                  </div>
+                  <div className="max-w-[85%] self-end rounded-2xl rounded-br-sm bg-accent px-3.5 py-2.5 font-mono text-xs text-black">
+                    .jadibot
+                  </div>
+                  <div className="max-w-[90%] rounded-2xl rounded-bl-sm bg-white/[0.06] px-3.5 py-2.5 text-xs text-white/80">
+                    Masukkan kode pairing 8 digit untuk menghubungkan sub-bot kamu.
+                  </div>
+                </div>
+                <div className="border-t border-white/5 px-4 py-2 flex items-center justify-between">
+                  <span className="text-[10px] font-mono text-white/40">Contoh tampilan chat</span>
+                  <span className="text-[10px] font-mono text-accent font-bold">wabysoft.cloud</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex flex-col items-start gap-6 lg:col-span-6 order-1 lg:order-2">
+              <span className="rounded-full border border-accent/30 bg-accent/10 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-accent">
+                03 / BOT PLATFORM
+              </span>
+
+              <div>
+                <h3 className="mb-3 font-space text-3xl font-bold tracking-tight text-white md:text-5xl">WabySoft</h3>
+                <p className="text-sm font-light leading-relaxed text-white/65 md:text-base">
+                  Layanan JadiBot/Sub-Bot WhatsApp multi-session dengan pairing code 8 digit dan pembayaran QRIS. Sub-bot mandiri per pelanggan, berbasis Baileys.
+                </p>
+              </div>
+
+              <div className="grid w-full grid-cols-2 gap-3" aria-label="Fitur WabySoft">
+                {wabyFeatures.map((feat) => (
+                  <div
+                    key={feat.label}
+                    className="group/feat flex items-center gap-3 rounded-xl border border-white/5 bg-white/[0.02] p-3 transition-all hover:border-accent/30 hover:bg-white/[0.04] active:scale-95 touch-manipulation"
+                  >
+                    <FeatureIcon name={feat.icon} />
+                    <span className="text-xs font-medium text-white/70 transition group-hover/feat:text-white">{feat.label}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="grid w-full grid-cols-2 gap-4 border-t border-white/10 pt-5 sm:gap-6">
+                <div>
+                  <span className="block font-space text-2xl font-black text-white md:text-4xl">Baileys</span>
+                  <span className="mt-1 block font-mono text-[10px] uppercase tracking-wider text-white/50">WhatsApp Multi-Session</span>
+                </div>
+                <div>
+                  <span className="block font-space text-2xl font-black text-accent md:text-4xl">QRIS</span>
+                  <span className="mt-1 block font-mono text-[10px] uppercase tracking-wider text-white/50">Pembayaran</span>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <a
+                  href="https://wabysoft.cloud"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Buka WabySoft di tab baru"
+                  className="interactive inline-flex min-h-11 items-center gap-2 rounded-xl bg-accent px-5 py-3 text-xs font-bold uppercase tracking-wider text-[#050505] transition duration-200 hover:brightness-110 active:scale-95 touch-manipulation"
+                >
+                  <span>Buka WabySoft</span>
+                  {externalLinkIcon}
+                </a>
+                <span className="text-[10px] font-mono uppercase tracking-wider text-white/40">JadiBot · Pairing code</span>
+              </div>
+            </div>
+          </div>
+        </InteractiveSpotlightCard>
+        </CylinderTilt>
       </div>
     </section>
   );

@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
+import { SpacedWords, ClipReveal } from './motion';
 
 const AboutCard: React.FC<{
   num: string;
@@ -71,11 +72,19 @@ const About: React.FC = () => {
               viewport={{ once: true }}
               className="lg:col-span-8"
             >
-              <h2 className="font-jakarta text-4xl md:text-6xl lg:text-8xl xl:text-[7rem] font-black tracking-[-0.07em] uppercase leading-[0.95] md:leading-[0.85] text-white">
-                BUILD <br />
-                <span className="text-accent italic">BOTS</span> &<br />
-                APIS
-              </h2>
+              <ClipReveal>
+                <h2 className="font-jakarta text-4xl md:text-6xl lg:text-8xl xl:text-[7rem] font-black tracking-[-0.07em] uppercase leading-[0.95] md:leading-[0.85] text-white">
+                  <SpacedWords words={[{ t: 'BUILD' }]} wordClassName="text-white" />
+                  <br />
+                  <SpacedWords
+                    words={[{ t: 'BOTS', accent: true }, { t: '&' }]}
+                    wordClassName="text-white"
+                    accentClassName="text-accent italic"
+                  />
+                  <br />
+                  <SpacedWords words={[{ t: 'APIS' }]} wordClassName="text-white" />
+                </h2>
+              </ClipReveal>
             </motion.div>
 
             <div className="lg:col-span-4 flex flex-col justify-end">
@@ -83,7 +92,7 @@ const About: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 initial={{ opacity: 0, y: 30 }}
                 viewport={{ once: true }}
-                className="border-l-2 border-accent pl-6 lg:pl-8 h-fit"
+                className="rounded-2xl border border-white/10 p-6 lg:p-8 h-fit"
               >
                 <p className="text-white/80 font-light text-lg md:text-xl leading-relaxed max-w-md">
                   Informatics Engineering student focused on backend architecture, high-performance REST APIs, and automated bot systems. Passionate about engineering resilient microservices with TypeScript, Python, React, and Node.js.
@@ -124,7 +133,7 @@ const About: React.FC = () => {
                 num: '02',
                 title: 'API',
                 subtitle: 'REST API Gateway',
-                desc: 'REST API gateway with 250+ endpoints. AI models, video downloaders, scraping, and tools with multi-provider fallback.',
+                desc: 'REST API gateway with 422 endpoints across 13 categories. AI models, video downloaders, scraping, and tools with provider fallback.',
               },
               {
                 num: '03',

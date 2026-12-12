@@ -1,4 +1,14 @@
-# Domain Context
+## WabySoft
+
+**WabySoft** adalah layanan JadiBot/Sub-Bot WhatsApp multi-session berbasis Baileys, dengan pairing code 8 digit dan pembayaran QRIS. Sub-bot mandiri per pelanggan. Situs: https://wabysoft.cloud. Tech: Node.js, TypeScript, Baileys, QRIS. Jangan cantumkan harga/paket atau angka statistik untuk WabySoft.
+
+## KyioAPI — Angka Live
+
+Jumlah endpoint dan kategori terverifikasi live via GET /api/v2/all pada 12 Des 2026: **422 endpoint, 13 kategori** (AI 103, Tools 86, Downloader 62, Search 57, Movie & Anime 34, Information 22, News 12, Maker 11, Image 9, Fun 7, Islamic 7, Games & Other 6, Text to Speech 6). Angka lama "250+" sudah tidak dipakai. Istilah yang dipakai: **Provider Fallback**, bukan "Multi-Engine".
+
+## Identitas Desain (jangan diubah)
+
+Tema gelap #050505 dengan background foto hero (https://c.termai.cc/i161/eVaNqs7.jpg), satu aksen solid cyan #00f2fe (bukan gradasi), font Archivo / Plus Jakarta Sans / Space Grotesk. Headline: "BUILD BOTS & APIS". Flagship: KyioAPI, Gistify, WabySoft. Tidak ada companion/maskot. MusicPlayer (piringan vinyl Black Beatles) dipertahankan apa adanya.
 
 ## KyioAPI Gateway
 

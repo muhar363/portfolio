@@ -6,6 +6,7 @@ import Stack from './components/Stack';
 import Contact from './components/Contact';
 import Navbar from './components/Navbar';
 import MusicPlayer from './components/MusicPlayer';
+import { RiftDivider, LiquidWipe, MotionTrail } from './components/motion';
 import { motion, useScroll, useSpring } from 'framer-motion';
 
 const App: React.FC = () => {
@@ -121,12 +122,23 @@ const App: React.FC = () => {
 
       <Navbar />
       <MusicPlayer />
+      <MotionTrail />
 
-      <main className="relative z-10">
+      <main id="main" className="relative z-10">
         <Hero />
-        <About />
-        <Projects />
-        <Stack />
+        <RiftDivider />
+        <LiquidWipe>
+          <About />
+        </LiquidWipe>
+        <RiftDivider />
+        <LiquidWipe>
+          <Projects />
+        </LiquidWipe>
+        <RiftDivider />
+        <LiquidWipe>
+          <Stack />
+        </LiquidWipe>
+        <RiftDivider />
         <Contact />
       </main>
 

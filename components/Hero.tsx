@@ -1,5 +1,6 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import { motion, useScroll, useTransform, useSpring, Variants } from 'framer-motion';
+import { LiquidReveal, DotMatrixReveal, Disintegrate } from './motion';
 
 const Hero: React.FC = () => {
   const { scrollY } = useScroll();
@@ -24,8 +25,8 @@ const Hero: React.FC = () => {
     visible: {
       y: 0,
       opacity: 1,
-      transition: { 
-        duration: 1, 
+      transition: {
+        duration: 1,
         ease: [0.16, 1, 0.3, 1] as [number, number, number, number]
       },
     },
@@ -33,25 +34,25 @@ const Hero: React.FC = () => {
 
   return (
     <section className="relative min-h-screen flex items-center justify-center px-4 md:px-6 lg:px-20 overflow-hidden bg-[#050505]">
-      <motion.div 
+      <motion.div
         style={{ y: yImage, scale, opacity }}
         className="absolute inset-0 z-0 pointer-events-none flex items-center justify-center p-6 md:p-20"
       >
         <div className="relative w-full max-w-6xl h-full filter contrast-[1.1] brightness-[0.7] transition-all duration-1000">
-          <img 
-            src="https://c.termai.cc/i161/eVaNqs7.jpg" 
-            alt="MUH4RHQ" 
-            className="w-full h-full object-cover rounded-[50px] md:rounded-[100px]"
-            loading="eager"
-            fetchPriority="high"
+          <LiquidReveal
+            src="https://c.termai.cc/i161/eVaNqs7.jpg"
+            alt="MUH4RHQ"
+            className="h-full w-full rounded-[50px] md:rounded-[100px] overflow-hidden"
           />
+          <DotMatrixReveal />
+          <Disintegrate />
           <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-[#050505]"></div>
           <div className="absolute inset-0 bg-gradient-to-r from-[#050505] via-transparent to-[#050505]"></div>
           <div className="absolute inset-0 bg-[#050505]/30"></div>
         </div>
       </motion.div>
 
-      <motion.div 
+      <motion.div
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -66,15 +67,25 @@ const Hero: React.FC = () => {
         </motion.div>
 
         <motion.div style={{ y: yText }} className="relative reveal-text w-full">
-          <motion.h1 
+          <motion.h1
             variants={itemVariants}
-            className="font-jakarta text-[14vw] md:text-[15vw] font-black leading-[0.8] tracking-[-0.08em] uppercase select-none text-white mix-blend-difference"
+            className="glitch-word font-jakarta text-[14vw] md:text-[15vw] font-black leading-[0.8] tracking-[-0.08em] uppercase select-none text-white mix-blend-difference"
           >
-            MUH4RHQ
+            {'MUH4RHQ'.split('').map((letter, i) => (
+              <motion.span
+                key={i}
+                className="inline-block"
+                initial={{ opacity: 0, y: 40, rotate: -4 }}
+                animate={{ opacity: 1, y: 0, rotate: 0 }}
+                transition={{ delay: 0.5 + i * 0.05, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+              >
+                {letter}
+              </motion.span>
+            ))}
           </motion.h1>
         </motion.div>
 
-        <motion.div 
+        <motion.div
           variants={itemVariants}
           className="mt-12 md:mt-20 max-w-3xl px-4"
         >
@@ -83,15 +94,16 @@ const Hero: React.FC = () => {
           </p>
         </motion.div>
 
-        <motion.div 
+        <motion.div
           variants={itemVariants}
           className="mt-16 md:mt-24"
         >
-          <motion.a 
-            href="#contact" 
+          <motion.a
+            href="#contact"
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.95 }}
-            className="interactive group relative px-10 py-5 overflow-hidden rounded-full transition-all block touch-manipulation active:scale-95"
+            aria-label="Start a project, go to contact section"
+            className="interactive group relative px-12 py-6 overflow-hidden rounded-full transition-all block touch-manipulation active:scale-95 min-h-11"
           >
             <div className="absolute inset-0 bg-accent translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out"></div>
             <div className="absolute inset-0 border border-white/20 rounded-full group-hover:border-accent transition-colors"></div>
