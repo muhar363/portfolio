@@ -77,16 +77,18 @@ export const KineticWords: React.FC<{
     return (
       <span className={className}>
         {words.map((w, i) => (
-          <span
-            key={i}
-            className={
-              w.accent
-                ? 'bg-primary text-primary-foreground border-2 border-border px-2 py-0.5 inline-block shadow-md -rotate-1'
-                : undefined
-            }
-          >
-            {w.t}{' '}
-          </span>
+          <React.Fragment key={i}>
+            {i > 0 ? ' ' : null}
+            <span
+              className={
+                w.accent
+                  ? 'bg-primary text-primary-foreground border-2 border-border px-2 py-0.5 inline-block shadow-md -rotate-1'
+                  : undefined
+              }
+            >
+              {w.t}
+            </span>
+          </React.Fragment>
         ))}
       </span>
     );
@@ -99,33 +101,38 @@ export const KineticWords: React.FC<{
       viewport={{ once: true, margin: '-40px' }}
       variants={{ hidden: {}, show: { transition: { staggerChildren: 0.07 } } }}
     >
+      {/* Spasi HARUS jadi sibling antar wrapper kata: spasi di DALAM
+          inline-block runtuh sebagai trailing whitespace (CSS) sehingga
+          kata-kata menempel ("High-PerformanceAPI"). */}
       {words.map((w, i) => (
-        <motion.span
-          key={i}
-          className="inline-block"
-          variants={{
-            hidden: { opacity: 0, y: 26, rotate: 2 },
-            show: {
-              opacity: 1,
-              y: 0,
-              rotate: 0,
-              transition: { type: 'spring', stiffness: 300, damping: 18 },
-            },
-          }}
-        >
-          <span
-            data-text={w.accent && glitchOn ? w.t : undefined}
-            className={
-              w.accent
-                ? `bg-primary text-primary-foreground border-2 border-border px-2 py-0.5 inline-block shadow-md -rotate-1${
-                    glitchOn ? ' glitch-word' : ''
-                  }`
-                : undefined
-            }
+        <React.Fragment key={i}>
+          {i > 0 ? ' ' : null}
+          <motion.span
+            className="inline-block"
+            variants={{
+              hidden: { opacity: 0, y: 26, rotate: 2 },
+              show: {
+                opacity: 1,
+                y: 0,
+                rotate: 0,
+                transition: { type: 'spring', stiffness: 300, damping: 18 },
+              },
+            }}
           >
-            {w.t}
-          </span>{' '}
-        </motion.span>
+            <span
+              data-text={w.accent && glitchOn ? w.t : undefined}
+              className={
+                w.accent
+                  ? `bg-primary text-primary-foreground border-2 border-border px-2 py-0.5 inline-block shadow-md -rotate-1${
+                      glitchOn ? ' glitch-word' : ''
+                    }`
+                  : undefined
+              }
+            >
+              {w.t}
+            </span>
+          </motion.span>
+        </React.Fragment>
       ))}
     </motion.span>
   );
@@ -837,7 +844,15 @@ export const LiquidWipe: React.FC<{ children: ReactNode; className?: string }> =
 };
 
 /* ---------- 6. ParticleMorph: angka pecah jadi partikel lalu membentuk ulang ----------
-   Desktop saja; mobile/reduced pakai RollingDigits biasa. ---------- */
+   ROBUST (perbaikan 12 Des 2026): angka SELALU tampil sebagai teks normal
+   (RollingDigits) — partikel hanya overlay canvas sementara di atasnya yang
+   memudar lalu unmount. Penyebab cacat sebelumnya: useInView terpasang pada
+   ref yang null saat render pertama (komponen awalnya me-render RollingDigits
+   karena useFinePointer masih false), sehingga observer framer-motion tidak
+   pernah terpasang, inView tetap false, done tidak pernah true, dan span
+   angka bertahan `invisible` selamanya. Di sini wrapper span SELALU ter-render
+   sehingga ref terpasang sejak awal, plus failsafe 1,2 detik: bila morph tidak
+   selesai, angka penuh tetap tampil. Desktop saja; mobile/reduced tanpa canvas. ---------- */
 type MorphParticle = { x: number; y: number; tx: number; ty: number; size: number };
 export const ParticleMorph: React.FC<{ value: string; className?: string }> = ({
   value,
@@ -857,12 +872,17 @@ export const ParticleMorph: React.FC<{ value: string; className?: string }> = ({
     if (!enabled || !inView || done) return;
     const wrap = wrapRef.current;
     const canvas = canvasRef.current;
-    if (!wrap || !canvas) return;
+    if (!wrap || !canvas) {
+      setDone(true);
+      return;
+    }
     const ctx = canvas.getContext('2d');
     if (!ctx) {
       setDone(true);
       return;
     }
+    // Failsafe: efek tidak boleh menahan angka lebih dari ~1,2 detik.
+    const failsafe = window.setTimeout(() => setDone(true), 1200);
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     const w = wrap.clientWidth;
     const h = wrap.clientHeight;
@@ -911,6 +931,12 @@ export const ParticleMorph: React.FC<{ value: string; className?: string }> = ({
     }));
     const start = performance.now();
     const dur = 900;
+    let fadeTimer: number | undefined;
+    const finish = () => {
+      canvas.style.transition = 'opacity 300ms ease';
+      canvas.style.opacity = '0';
+      fadeTimer = window.setTimeout(() => setDone(true), 320);
+    };
     const tick = (now: number) => {
       const p = Math.min(1, (now - start) / dur);
       const e = 1 - Math.pow(1 - p, 3);
@@ -923,22 +949,30 @@ export const ParticleMorph: React.FC<{ value: string; className?: string }> = ({
         ctx.fillRect(x, y, pt.size, pt.size);
       }
       if (p < 1) rafRef.current = requestAnimationFrame(tick);
-      else setDone(true);
+      else finish();
     };
     rafRef.current = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafRef.current);
+    return () => {
+      clearTimeout(failsafe);
+      if (fadeTimer !== undefined) clearTimeout(fadeTimer);
+      cancelAnimationFrame(rafRef.current);
+    };
   }, [enabled, inView, done, value]);
 
-  if (!enabled) return <RollingDigits value={value} className={className} />;
   return (
     <span
       ref={wrapRef}
       className={`relative inline-block tabular ${className ?? ''}`}
       aria-label={value}
     >
-      <span className={done ? '' : 'invisible'}>{value}</span>
-      {!done && (
-        <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-hidden="true" />
+      {/* Angka selalu terlihat sebagai teks normal; canvas hanya overlay. */}
+      <RollingDigits value={value} />
+      {enabled && !done && (
+        <canvas
+          ref={canvasRef}
+          className="pointer-events-none absolute inset-0 h-full w-full"
+          aria-hidden="true"
+        />
       )}
     </span>
   );
