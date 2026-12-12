@@ -205,6 +205,36 @@
             animation-play-state: paused;
         }
 
+        /* Liquid wobble for the active carousel slide accent bar: the bar
+           sweeps in and settles with a slight skew, like liquid. Replays
+           whenever a new slide becomes active. */
+        @keyframes liquid-wobble {
+            0% { transform: scaleX(0.2); border-radius: 999px; opacity: 0.4; }
+            45% { transform: scaleX(1.04) skewX(-3deg); border-radius: 40% 60% 55% 45% / 100% 100% 100% 100%; opacity: 1; }
+            70% { transform: scaleX(0.98) skewX(1.5deg); border-radius: 60% 40% 45% 55% / 100% 100% 100% 100%; }
+            100% { transform: scaleX(1) skewX(0); border-radius: 999px; opacity: 1; }
+        }
+        .liquid-bar {
+            animation: liquid-wobble 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+            transform-origin: left center;
+        }
+
+        /* Slow drift for the WebGL fallback dot grid */
+        @keyframes dot-drift {
+            from { background-position: 0 0; }
+            to { background-position: 26px 26px; }
+        }
+        .fx-dotgrid { animation: dot-drift 24s linear infinite; }
+
+        /* WebGL canvas fades in over the dot-grid fallback once ready */
+        .webgl-field canvas {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1.2s ease;
+        }
+        .webgl-field.ready canvas { opacity: 1; }
+
         /* Skip link for keyboard users */
         .skip-link {
             position: fixed;

@@ -30,9 +30,9 @@
 ## Features
 
 - **Dark design with photo background** — Hero photo, single solid cyan accent `#00f2fe`, no companion/mascot
-- **Motion from the reels** — Glitch headlines, rift dividers, hyperspace Contact, particle disintegration, liquid wipe, particle morph numbers, fly-to-target copy chip, liquid cursor reveal, dot matrix reveal, kinetic typography, cylinder tilt, typewriter code demo, motion trail
+- **Motion from the reels** — Glitch headlines, rift dividers, hyperspace Contact, particle disintegration, liquid wipe, particle morph numbers, fly-to-target copy chip, liquid cursor reveal, dot matrix reveal, kinetic typography, cylinder tilt, typewriter code demo, motion trail, 3D arc carousel, WebGL particle field, liquid wobble
 - **Music Player** — Local track playback (Black Beatles), vinyl disc UI
-- **Project Showcase** — Interactive API demo with code tabs (cURL / JS / Python), copy with fly-to-target feedback
+- **Projects Carousel** — 3D arc carousel (arrows, dots, keyboard, swipe, auto-advance with pause), WebGL particle field (lazy, desktop only), no terminal or chat mock
 - **Custom Cursor** — Dot + follower with magnetic hover and motion trail
 - **CRT Aesthetic** — Scanlines, noise overlay, cyan accents on dark `#050505`
 
@@ -47,6 +47,7 @@ components/
 ├── Contact.tsx         Links & contact
 ├── Navbar.tsx          Navigation + smooth scroll
 ├── MusicPlayer.tsx     Vinyl audio player
+├── WebGLField.tsx      Lazy three.js particle field (desktop only)
 └── motion.tsx          Shared reel effects (glitch, rift, wipe, particles)
 
 services/

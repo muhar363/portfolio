@@ -30,6 +30,10 @@ Tema gelap #050505 dengan background foto hero (https://c.termai.cc/i161/eVaNqs7
 
 KyioAPI Gateway berfokus pada penyediaan capability digital melalui gateway dan integrasi oleh consumer. Music Player adalah domain terpisah yang menggunakan resolver audio untuk menemukan dan memutar track; istilah “audio resolver chain” digunakan di domain tersebut, bukan “Provider Fallback” dari KyioAPI Gateway.
 
+## Projects — Carousel + WebGL (12 Des 2026)
+
+Section Projects hanya carousel 3D arc (bukan silinder literal: silinder 3 panel hanya menampilkan 1 panel dan translateZ memperbesar panel depan melewati stage; arc ±48deg menampilkan tetangga sebagai penanda arah dan stabil). Tanpa terminal, tanpa panel kode, tanpa mock chat. Navigasi: panah, dots, nama tetangga, keyboard (panah kiri/kanan, Home, End), swipe di HP, auto-advance 6 detik dengan jeda saat hover/fokus/drag/tab tersembunyi + tombol jeda eksplisit. Visual per slide: KyioAPI = bar kategori animasi (AI 103, Tools 86, Downloader 62, Search 57); Gistify = daftar file (scraper.js, README.md, Gist synced); WabySoft = spec sheet (WhatsApp, Baileys, pairing code 8 digit, QRIS, multi-session). WebGL: particle field three.js lazy (chunk terpisah ~753 kB, bundle utama tetap ~382 kB), desktop + WebGL saja; HP/reduced-motion/tanpa WebGL memakai dot-grid statis. Angka selalu teks nyata; spasi judul dipertahankan.
+
 ## Istilah yang Dihindari
 
 - **Multi-Engine** — hindari sebagai istilah kanonik KyioAPI Gateway karena terlalu luas dan mudah tertukar dengan mekanisme resolver audio Music Player.
