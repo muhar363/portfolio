@@ -80,6 +80,7 @@ const About: React.FC = () => {
                     words={[{ t: 'BOTS', accent: true }, { t: '&' }]}
                     wordClassName="text-white"
                     accentClassName="text-accent italic"
+                    gap="0.25em"
                   />
                   <br />
                   <SpacedWords words={[{ t: 'APIS' }]} wordClassName="text-white" />

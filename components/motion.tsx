@@ -18,6 +18,10 @@ type Word = { t: string; accent?: boolean };
 
 // Words with real spaces between them, staggered in on first view.
 // Accent words glitch on hover (desktop only, via CSS class).
+// NOTE: the h2's tight tracking (-0.07em) shrinks a plain space glyph to
+// ~12px at 7rem, which reads as joined ("BOTS&"). The optional `gap` adds
+// a margin-right per word that letter-spacing cannot eat; use it only
+// where the gap was confirmed too tight — do not widen every heading.
 export const SpacedWords: React.FC<{
   words: Word[];
   className?: string;
@@ -25,7 +29,8 @@ export const SpacedWords: React.FC<{
   accentClassName?: string;
   delay?: number;
   stagger?: number;
-}> = ({ words, className, wordClassName, accentClassName, delay = 0, stagger = 0.06 }) => {
+  gap?: string;
+}> = ({ words, className, wordClassName, accentClassName, delay = 0, stagger = 0.06, gap }) => {
   const reduce = useReducedMotion();
   return (
     <span className={className}>
@@ -33,7 +38,12 @@ export const SpacedWords: React.FC<{
         <React.Fragment key={i}>
           {i > 0 ? ' ' : null}
           {reduce ? (
-            <span className={w.accent ? accentClassName : wordClassName}>{w.t}</span>
+            <span
+              className={w.accent ? accentClassName : wordClassName}
+              style={gap && i < words.length - 1 ? { marginRight: gap } : undefined}
+            >
+              {w.t}
+            </span>
           ) : (
             <motion.span
               className={w.accent ? `${accentClassName ?? ''} glitch-word`.trim() : wordClassName}
@@ -41,7 +51,7 @@ export const SpacedWords: React.FC<{
               whileInView={{ opacity: 1, y: 0, rotate: 0 }}
               viewport={{ once: true, margin: '-10% 0px' }}
               transition={{ delay: delay + i * stagger, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              style={{ display: 'inline-block' }}
+              style={{ display: 'inline-block', marginRight: gap && i < words.length - 1 ? gap : undefined }}
             >
               {w.t}
             </motion.span>
