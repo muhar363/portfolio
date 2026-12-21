@@ -159,7 +159,7 @@ export default function GitHubPage() {
     const onKey = (e) => {
       if (e.key === "ArrowUp") setActive((i) => Math.max(0, i - 1));
       if (e.key === "ArrowDown") setActive((i) => Math.min(compendium.length - 1, i + 1));
-      if (e.key === "Enter") window.open(current.url, "_blank");
+      if (e.key === "Enter") window.open(current.url, "_blank", "noopener,noreferrer");
       if (e.key === "ArrowLeft" || e.key === "Escape" || e.key === "Backspace") navigate(-1);
     };
     window.addEventListener("keydown", onKey);
@@ -271,7 +271,7 @@ export default function GitHubPage() {
               <button
                 type="button"
                 className="cp-open-btn"
-                onClick={() => window.open(current.url, "_blank")}
+                onClick={() => window.open(current.url, "_blank", "noopener,noreferrer")}
               >
                 <span className="cp-open-btn-wipe" aria-hidden="true" />
                 <span className="cp-open-btn-label">{current.cta}</span>
@@ -291,7 +291,7 @@ export default function GitHubPage() {
         <button className="cp-mobile-btn" type="button" onClick={() => navigate(-1)}>
           BACK
         </button>
-        <button className="cp-mobile-btn" type="button" onClick={() => window.open(current.url, "_blank")}>
+        <button className="cp-mobile-btn" type="button" onClick={() => window.open(current.url, "_blank", "noopener,noreferrer")}>
           OPEN LINK
         </button>
       </div>

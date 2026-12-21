@@ -70,6 +70,11 @@ function normalizeRepos(repos) {
       if (stars > 0) tags.push({ tag: "STR", name: `${stars} Stars` });
       if (forks > 0) tags.push({ tag: "FRK", name: `${forks} Forks` });
 
+      const safeUrl =
+        typeof repo.html_url === "string" && repo.html_url.startsWith("https://github.com/")
+          ? repo.html_url
+          : `https://github.com/${GITHUB_USERNAME}/${encodeURIComponent(repo.name)}`;
+
       return {
         id: `gh-${repo.id || repo.name}`,
         name: repo.name,
@@ -78,7 +83,7 @@ function normalizeRepos(repos) {
         repoPath: repo.full_name || `${GITHUB_USERNAME}/${repo.name}`,
         summary: repo.description || `Public ${lang} repository on GitHub by ${profile.github.displayName}.`,
         tags,
-        url: repo.html_url || `https://github.com/${GITHUB_USERNAME}/${repo.name}`,
+        url: safeUrl,
         stars,
         forks,
         cta: "VIEW REPOSITORY →",

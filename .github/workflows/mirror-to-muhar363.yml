@@ -18,6 +18,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Push main to muhar363/portfolio
         env:
@@ -27,5 +28,6 @@ jobs:
             echo "::error::Secret MIRROR_TOKEN is not set. Add a PAT for muhar363 with repo scope in Settings -> Secrets and variables -> Actions."
             exit 1
           fi
-          git remote add mirror "https://x-access-token:${MIRROR_TOKEN}@github.com/muhar363/portfolio.git"
-          git push mirror HEAD:refs/heads/main
+          AUTH_HEADER="$(printf 'x-access-token:%s' "$MIRROR_TOKEN" | base64 -w0)"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${AUTH_HEADER}" \
+            push https://github.com/muhar363/portfolio.git HEAD:refs/heads/main

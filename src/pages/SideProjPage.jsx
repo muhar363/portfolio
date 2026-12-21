@@ -51,7 +51,7 @@ export default function SideProjPage() {
       if (e.key === "ArrowDown") setActive((i) => Math.min(filtered.length - 1, i + 1));
       if (e.key === "ArrowRight") switchTab(tabIdx + 1);
       if (e.key === "ArrowLeft") switchTab(tabIdx - 1);
-      if (e.key === "Enter" && selected?.url) window.open(selected.url, "_blank");
+      if (e.key === "Enter" && selected?.url) window.open(selected.url, "_blank", "noopener,noreferrer");
       if (e.key === "Escape" || e.key === "Backspace") navigate(-1);
     };
     window.addEventListener("keydown", onKey);
@@ -139,7 +139,7 @@ export default function SideProjPage() {
               <button
                 type="button"
                 className="qst-open-btn"
-                onClick={() => window.open(selected.url, "_blank")}
+                onClick={() => window.open(selected.url, "_blank", "noopener,noreferrer")}
               >
                 <span className="qst-open-btn-wipe" aria-hidden="true" />
                 <span className="qst-open-btn-label">
@@ -168,7 +168,7 @@ export default function SideProjPage() {
         <button
           className="qst-mobile-btn"
           type="button"
-          onClick={() => window.open(selected.url, "_blank")}
+          onClick={() => window.open(selected.url, "_blank", "noopener,noreferrer")}
         >
           {selected.url?.includes("github.com") ? "OPEN REPO" : "OPEN SITE"}
         </button>

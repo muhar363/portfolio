@@ -157,7 +157,7 @@ export default function Socials() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2200);
     } else if (slot.url) {
-      window.open(slot.url, "_blank");
+      window.open(slot.url, "_blank", "noopener,noreferrer");
     }
   };
 
