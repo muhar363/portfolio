@@ -1,15 +1,15 @@
-> [!NOTE]
-> **Under Development** — Repository files are being cleaned up and updated gradually one by one, so not all source files here reflect the latest production build yet. Check out the live site below for the full latest version.
-
 <div align="center">
 
-# PERSONA 3 RELOAD PORTFOLIO
+# MUH4RHQ — API Engineer & Bot Dev
 
-Interactive developer portfolio inspired by *Persona 3 Reload* — React 19, 1080p CMAF HLS chunked video streaming, and a route-reactive S.E.E.S. Walkman HUD.
+Interactive developer portfolio inspired by *Persona 3 Reload* — built with React 19, Vite 8, 1080p CMAF HLS video streaming, and live GitHub stats for [`@h4rcakedv`](https://github.com/h4rcakedv).
 
 <p>
-  <a href="https://persona3.rohitpoul.workers.dev">
-    <img src="https://img.shields.io/badge/LIVE_SITE-persona3.rohitpoul.workers.dev-e01e37?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Live Site" />
+  <a href="https://muh4r.is-a.dev">
+    <img src="https://img.shields.io/badge/PORTFOLIO-muh4r.is--a.dev-051348?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Portfolio" />
+  </a>
+  <a href="https://github.com/h4rcakedv">
+    <img src="https://img.shields.io/badge/GITHUB-@h4rcakedv-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
   </a>
 </p>
 
@@ -17,10 +17,28 @@ Interactive developer portfolio inspired by *Persona 3 Reload* — React 19, 108
   <img src="https://img.shields.io/badge/React-19-0b1021?style=flat-square&logo=react&logoColor=61DAFB" alt="React 19" />
   <img src="https://img.shields.io/badge/Vite-8-0b1021?style=flat-square&logo=vite&logoColor=646CFF" alt="Vite 8" />
   <img src="https://img.shields.io/badge/HLS-1080p_CMAF-0b1021?style=flat-square&logo=cloudflare&logoColor=7dd3fc" alt="HLS 1080p" />
-  <img src="https://img.shields.io/badge/License-MIT-0b1021?style=flat-square" alt="MIT License" />
+  <img src="https://img.shields.io/badge/Node.js-Baileys-0b1021?style=flat-square&logo=node.js&logoColor=38d9a9" alt="Node.js" />
 </p>
 
 </div>
+
+---
+
+## About
+
+D3 Informatics Engineering student at **Politeknik Negeri Pontianak**, maintaining WhatsApp bots and REST API services used every day from Pontianak, Indonesia.
+
+## Featured Projects
+
+| Project | Description | Link |
+| :--- | :--- | :--- |
+| **WabySoft** | Multi-session WhatsApp JadiBot service built on Baileys with pairing codes, plans from free to VIP, and 1,700+ commands. | [bot.wabysoft.cloud](https://bot.wabysoft.cloud) |
+| **KyioAPI** | Free REST API gateway with 418 endpoints serving daily bot and app integrations. | [api.kyio.web.id](https://api.kyio.web.id) |
+| **muse2gate** | Self-hosted gateway to run Muse from WhatsApp, Telegram, web, and API. | [muse.kyio.web.id](https://muse.kyio.web.id) |
+
+## Tech Stack
+
+`TypeScript` · `Node.js` · `Python` · `React` · `REST API` · `Baileys` · `PostgreSQL` · `Docker` · `Cloudflare` · `Linux`
 
 ---
 
@@ -44,28 +62,38 @@ Interactive developer portfolio inspired by *Persona 3 Reload* — React 19, 108
 
 ## Highlights
 
-- **5 Interactive Screens** — `About Me`, `Resume`, `GitHub` (live REST API stats), `Projects` (filterable Quest Board), and `Socials`.
-- **1080p Chunked Streaming** — 2-second CMAF fMP4 HLS segments (`hls.js` Web Worker + native Safari HLS) with hover prefetching.
-- **S.E.E.S. Walkman HUD** — Floating audio player with OLED equalizer, playlist drawer, and route-reactive themes.
-- **Keyboard & Mouse** — `↑↓` select, `←→` switch tabs/filters, `Enter` inspect, `Esc` back.
+- **5 Interactive Screens** — `About Me`, `Resume`, `GitHub`, `Projects`, and `Socials`.
+- **Realtime GitHub Sync** — Fetches live stats (`repos`, `stars`, `followers`) and public non-fork repositories directly from the GitHub REST API for `h4rcakedv` with 10-minute session caching.
+- **1080p Chunked Streaming** — 2-second CMAF fMP4 HLS segments via `hls.js` (native HLS on Safari) with route hover prefetching.
+- **Floating Music Player** — Optional audio player with playlist drawer and route-reactive styling (place an MP3 at `src/assets/audio/bgm-theme.mp3`).
+- **Keyboard & Mouse Navigation** — `↑↓` select, `←→` switch tabs/filters, `Enter` open, `Esc` back.
 
 ---
 
 ## Run Locally
 
 ```bash
-git clone https://github.com/RohitPoul/Person-3-Reload-Potfolio.git
-cd Person-3-Reload-Potfolio
+git clone https://github.com/muhar363/portfolio.git
+cd portfolio
 npm install
 npm run dev
 ```
 
-> Media assets (`public/streams/`, `src/assets/audio/`, `src/assets/images/`) are gitignored.
+To build for production:
+
+```bash
+npm run build
+npm run preview
+```
+
+### Customize Profile & Socials
+
+Edit [`src/data/profile.js`](src/data/profile.js) to update bio, projects, skills, or fill in the WhatsApp, Instagram, and Threads links.
 
 ---
 
-## Author
+## Author & Credits
 
-**Rohit Poul** — [Live Site](https://persona3.rohitpoul.workers.dev) · [GitHub](https://github.com/RohitPoul) · [LinkedIn](https://www.linkedin.com/in/rohit-poul-403a41289) · [Email](mailto:poulrohit258@gmail.com)
+**MUH4RHQ** — [muh4r.is-a.dev](https://muh4r.is-a.dev) · [GitHub (@h4rcakedv)](https://github.com/h4rcakedv)
 
-<sub>Inspired by <em>Persona 3 Reload</em> (Atlus). Licensed under MIT.</sub>
+<sub>UI template based on <a href="https://github.com/RohitPoul/Person-3-Reload-Potfolio">Person-3-Reload-Potfolio</a>. <em>Persona 3 Reload</em> assets © ATLUS / SEGA.</sub>
