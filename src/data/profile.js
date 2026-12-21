@@ -104,7 +104,7 @@ const DEFAULT_PROFILE = {
         id: "muse2gate",
         year: "'26",
         title: "MUSE2GATE",
-        repoPath: "muse.kyio.web.id",
+        repoPath: "h4rcakedv/muse2gate",
         summary:
           "Self-hosted gateway to run Muse from WhatsApp, Telegram, web, and API.",
         tags: [
@@ -112,8 +112,8 @@ const DEFAULT_PROFILE = {
           { tag: "TG", name: "Telegram" },
           { tag: "OPS", name: "Docker" },
         ],
-        url: "https://muse.kyio.web.id",
-        cta: "VISIT SITE →",
+        url: "https://github.com/h4rcakedv/muse2gate",
+        cta: "VIEW REPOSITORY →",
       },
     ],
   },
@@ -187,7 +187,7 @@ const DEFAULT_PROFILE = {
       },
       {
         label: "muse2gate",
-        meta: "SELF-HOSTED • muse.kyio.web.id",
+        meta: "SELF-HOSTED • h4rcakedv/muse2gate",
         headline: "Multi-Channel Muse Gateway",
         detail:
           "Self-hosted gateway to run Muse from WhatsApp, Telegram, web, and API.",
@@ -229,7 +229,7 @@ const DEFAULT_PROFILE = {
       summary:
         "Self-hosted gateway to run Muse from WhatsApp, Telegram, web, and API.",
       tags: ["Self-Hosted", "WhatsApp", "Telegram", "Docker"],
-      url: "https://muse.kyio.web.id",
+      url: "https://github.com/h4rcakedv/muse2gate",
     },
   ],
   socials: {

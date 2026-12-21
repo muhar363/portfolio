@@ -142,7 +142,9 @@ export default function SideProjPage() {
                 onClick={() => window.open(selected.url, "_blank")}
               >
                 <span className="qst-open-btn-wipe" aria-hidden="true" />
-                <span className="qst-open-btn-label">VISIT SITE →</span>
+                <span className="qst-open-btn-label">
+                  {selected.url?.includes("github.com") ? "VIEW REPO →" : "VISIT SITE →"}
+                </span>
               </button>
             </div>
           </div>
@@ -152,7 +154,10 @@ export default function SideProjPage() {
       <div className={`qst-footer${mounted ? " mounted" : ""}`}>
         <div className="qst-footer-row"><span className="qst-footer-key">↑↓</span><span>SELECT</span></div>
         <div className="qst-footer-row"><span className="qst-footer-key">←→</span><span>FILTER</span></div>
-        <div className="qst-footer-row"><span className="qst-footer-key">↵</span><span>OPEN SITE</span></div>
+        <div className="qst-footer-row">
+          <span className="qst-footer-key">↵</span>
+          <span>{selected.url?.includes("github.com") ? "OPEN REPO" : "OPEN SITE"}</span>
+        </div>
         <div className="qst-footer-row"><span className="qst-footer-key">ESC</span><span>BACK</span></div>
       </div>
 
@@ -165,7 +170,7 @@ export default function SideProjPage() {
           type="button"
           onClick={() => window.open(selected.url, "_blank")}
         >
-          OPEN SITE
+          {selected.url?.includes("github.com") ? "OPEN REPO" : "OPEN SITE"}
         </button>
       </div>
     </div>
