@@ -1,23 +1,22 @@
-// Optional BGM (gitignored — drop your own bgm-theme.mp3 into src/assets/audio/)
+// Optional local BGM override (gitignored — drop bgm-theme.mp3 into src/assets/audio/)
 const bgmModules = import.meta.glob("../assets/audio/bgm-theme.mp3", {
   eager: true,
   import: "default",
 });
-const colorYourNight = bgmModules["../assets/audio/bgm-theme.mp3"] || "";
+const localBgm = bgmModules["../assets/audio/bgm-theme.mp3"] || "";
+const remoteBgm = "https://raw.githubusercontent.com/h4rcakedv/cdn/main/uploads/mxx2l11v.mp3";
 
 /**
  * Portfolio BGM Playlist
- * Add new tracks by dropping an MP3 into ../assets/audio/ and appending an entry here.
+ * Uses local bgm-theme.mp3 if present, otherwise streams from the configured URL.
  */
-export const PLAYLIST = colorYourNight
-  ? [
-      {
-        id: "color-your-night",
-        title: "COLOR YOUR NIGHT",
-        artist: "Azumi Takahashi, Lotus Juice",
-        tag: "P3R OST",
-        duration: 223,
-        src: colorYourNight,
-      },
-    ]
-  : [];
+export const PLAYLIST = [
+  {
+    id: "color-your-night",
+    title: "COLOR YOUR NIGHT",
+    artist: "Azumi Takahashi, Lotus Juice",
+    tag: "P3R OST",
+    duration: 223,
+    src: localBgm || remoteBgm,
+  },
+];
