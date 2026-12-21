@@ -145,6 +145,20 @@ const DEFAULT_PROFILE = {
         url: "https://github.com/h4rcakedv/Frieren-MD",
         cta: "VIEW REPOSITORY →",
       },
+      {
+        id: "gistify",
+        year: "'26",
+        title: "GISTIFY",
+        repoPath: "app.gistify.web.id",
+        summary:
+          "Web application hosted at app.gistify.web.id.",
+        tags: [
+          { tag: "WEB", name: "Web App" },
+          { tag: "CF", name: "Cloudflare" },
+        ],
+        url: "https://app.gistify.web.id",
+        cta: "VISIT SITE →",
+      },
     ],
   },
   resume: {
@@ -167,7 +181,7 @@ const DEFAULT_PROFILE = {
       },
     ],
     projectsStory:
-      "Five live services and open-source projects maintained from Pontianak.",
+      "Six live services and open-source projects maintained from Pontianak.",
     skillsStory:
       "Languages, runtimes, database, and server tooling used daily for bots and API gateways.",
     skillsEntries: [
@@ -197,7 +211,7 @@ const DEFAULT_PROFILE = {
         label: "Service Operations",
         meta: "ACTIVE • PONTIANAK",
         headline: "WhatsApp Bots & API Gateways",
-        detail: "Keeping WabySoft, KyioAPI, muse2gate, agybridge, and Frieren-MD maintained for daily users.",
+        detail: "Keeping WabySoft, KyioAPI, muse2gate, agybridge, Frieren-MD, and Gistify maintained for daily users.",
       },
     ],
     projectEntries: [
@@ -235,6 +249,13 @@ const DEFAULT_PROFILE = {
         headline: "Modular WhatsApp Assistant",
         detail:
           "Lightweight WhatsApp bot powered by AI and an advanced RPG system.",
+      },
+      {
+        label: "Gistify",
+        meta: "WEB • app.gistify.web.id",
+        headline: "Gistify Web App",
+        detail:
+          "Web application hosted at app.gistify.web.id.",
       },
     ],
   },
@@ -298,6 +319,18 @@ const DEFAULT_PROFILE = {
         "Modular and lightweight WhatsApp Assistant powered by AI and an RPG system.",
       tags: ["JavaScript", "WhatsApp Bot", "AI", "RPG"],
       url: "https://github.com/h4rcakedv/Frieren-MD",
+    },
+    {
+      id: "gistify",
+      code: "06",
+      title: "Gistify",
+      category: "api",
+      year: "2026",
+      status: "LIVE",
+      summary:
+        "Web application hosted at app.gistify.web.id.",
+      tags: ["Web App", "Cloudflare"],
+      url: "https://app.gistify.web.id",
     },
   ],
   socials: {
