@@ -23,7 +23,7 @@ const ROUTE_THEMES = {
     slash: "#ff2a6d",
     hue: "152deg",
   },
-  "/sideproj": {
+  "/projects": {
     accent: "#e6c84f",
     deep: "#18111c",
     slash: "#d92136",

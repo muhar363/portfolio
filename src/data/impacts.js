@@ -28,6 +28,12 @@ export const IMPACT_FRAMES = {
     f1: github1,
     f2: github2,
   },
+  projects: {
+    bg: "#18121c",
+    origin: "65% 4%",
+    f1: sideproj1,
+    f2: sideproj2,
+  },
   sideproj: {
     bg: "#18121c",
     origin: "65% 4%",

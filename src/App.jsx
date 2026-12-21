@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from "react";
-import { Routes, Route, useLocation, useNavigate } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation, useNavigate } from "react-router-dom";
 import statusPoster from "./assets/images/posters/poster-status.avif";
 import resumePoster from "./assets/images/posters/poster-resume.avif";
 import githubPoster from "./assets/images/posters/poster-github.avif";
@@ -35,7 +35,7 @@ const ROUTE_PREFETCH = {
   resume: { load: loadResume, poster: resumePoster, stream: STREAMS.resume },
   github: { load: loadGitHub, poster: githubPoster, stream: STREAMS.github },
   socials: { load: loadSocials, poster: equipPoster, stream: STREAMS.socials },
-  sideproj: { load: loadSideProj, poster: projectsPoster, stream: STREAMS.projects },
+  projects: { load: loadSideProj, poster: projectsPoster, stream: STREAMS.projects },
 };
 
 function prefetchRoute(page) {
@@ -95,7 +95,9 @@ function AppRoutes() {
           <Route path="/resume" element={<ResumePage />} />
           <Route path="/github" element={<GitHubPage />} />
           <Route path="/socials" element={<Socials />} />
-          <Route path="/sideproj" element={<SideProjPage />} />
+          <Route path="/projects" element={<SideProjPage />} />
+          <Route path="/sideproj" element={<Navigate to="/projects" replace />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>
     </PageTransition>
