@@ -77,8 +77,51 @@ const BASE_COMPENDIUM = [
   })),
 ];
 
-function buildCompendium(liveRepos) {
-  if (!Array.isArray(liveRepos) || liveRepos.length === 0) return BASE_COMPENDIUM;
+function scaleBar(val, max = 100) {
+  const num = Number(val) || 0;
+  if (num <= 0) return 0;
+  return Math.min(100, Math.max(8, Math.round((num / max) * 100)));
+}
+
+function buildCompendium(liveRepos, stats) {
+  const repoByName = new Map(
+    (Array.isArray(liveRepos) ? liveRepos : []).map((r) => [r.name.toLowerCase(), r])
+  );
+
+  const entries = BASE_COMPENDIUM.map((entry, idx) => {
+    if (idx === 0) {
+      return {
+        ...entry,
+        gauges: [
+          { code: "REPO", val: stats.repos, pct: scaleBar(stats.repos, 50) },
+          { code: "STAR", val: stats.stars, pct: scaleBar(stats.stars, 100) },
+          { code: "FLWR", val: stats.followers, pct: scaleBar(stats.followers, 50) },
+          { code: "GIST", val: stats.gists, pct: scaleBar(stats.gists, 200) },
+        ],
+      };
+    }
+
+    const match = repoByName.get(entry.title.toLowerCase());
+    if (match) {
+      return {
+        ...entry,
+        gauges: [
+          { code: "STAR", val: match.stars, pct: scaleBar(match.stars, 50) },
+          { code: "FORK", val: match.forks, pct: scaleBar(match.forks, 20) },
+          { code: "WTCH", val: match.watchers, pct: scaleBar(match.watchers, 50) },
+          { code: "ISUE", val: match.openIssues, pct: scaleBar(match.openIssues, 20) },
+        ],
+      };
+    }
+
+    return {
+      ...entry,
+      gauges: entry.gauges.map((g) => ({ ...g, pct: g.val })),
+    };
+  });
+
+  if (!Array.isArray(liveRepos) || liveRepos.length === 0) return entries;
+
   const existingTitles = new Set(
     profile.github.repos.map((r) => r.title.toLowerCase())
   );
@@ -102,24 +145,31 @@ function buildCompendium(liveRepos) {
           color: TAG_COLORS[(slotIdx + tIdx) % TAG_COLORS.length],
         })),
         gauges: [
-          { code: "STR", val: Math.min(100, repo.stars || 0) },
-          { code: "FRK", val: Math.min(100, (repo.forks || 0) * 10) },
-          { code: "API", val: 74 },
-          { code: "OPS", val: 70 },
+          { code: "STAR", val: repo.stars, pct: scaleBar(repo.stars, 50) },
+          { code: "FORK", val: repo.forks, pct: scaleBar(repo.forks, 20) },
+          { code: "WTCH", val: repo.watchers, pct: scaleBar(repo.watchers, 50) },
+          { code: "ISUE", val: repo.openIssues, pct: scaleBar(repo.openIssues, 20) },
         ],
         url: repo.url,
         cta: repo.cta || "VIEW REPOSITORY →",
       };
     });
 
-  return [...BASE_COMPENDIUM, ...extraEntries];
+  return [...entries, ...extraEntries];
 }
 
 export default function GitHubPage() {
   const navigate = useNavigate();
   const [active, setActive] = useState(0);
   const [mounted, setMounted] = useState(false);
-  const [stats, setStats] = useState({ repos: 0, stars: 0, followers: 0 });
+  const [stats, setStats] = useState({
+    repos: 0,
+    stars: 0,
+    forks: 0,
+    followers: 0,
+    following: 0,
+    gists: 0,
+  });
   const [liveRepos, setLiveRepos] = useState([]);
   const rowRefs = useRef([]);
 
@@ -130,24 +180,49 @@ export default function GitHubPage() {
 
   useEffect(() => {
     let alive = true;
-    fetchGitHubStats().then((data) => {
-      if (alive && data) {
-        setStats({
-          repos: data.repos ?? 0,
-          stars: data.stars ?? 0,
-          followers: data.followers ?? 0,
-        });
-        if (Array.isArray(data.topRepos)) {
-          setLiveRepos(data.topRepos);
+
+    const loadStats = (force = false) => {
+      fetchGitHubStats({ force }).then((data) => {
+        if (alive && data) {
+          setStats({
+            repos: data.repos ?? 0,
+            stars: data.stars ?? 0,
+            forks: data.forks ?? 0,
+            followers: data.followers ?? 0,
+            following: data.following ?? 0,
+            gists: data.gists ?? 0,
+          });
+          if (Array.isArray(data.topRepos)) {
+            setLiveRepos(data.topRepos);
+          }
         }
+      });
+    };
+
+    loadStats(false);
+
+    const intervalId = window.setInterval(() => {
+      if (document.visibilityState === "visible") {
+        loadStats(true);
       }
-    });
+    }, 60 * 1000);
+
+    const onFocus = () => loadStats(false);
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") loadStats(false);
+    };
+    window.addEventListener("focus", onFocus);
+    document.addEventListener("visibilitychange", onVisibility);
+
     return () => {
       alive = false;
+      window.clearInterval(intervalId);
+      window.removeEventListener("focus", onFocus);
+      document.removeEventListener("visibilitychange", onVisibility);
     };
   }, []);
 
-  const compendium = buildCompendium(liveRepos);
+  const compendium = buildCompendium(liveRepos, stats);
 
   useEffect(() => {
     rowRefs.current[active]?.scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -216,8 +291,20 @@ export default function GitHubPage() {
               <span className="cp-live-val">{stats.stars}</span>
             </div>
             <div className="cp-live-stat">
+              <span className="cp-live-label">FORKS</span>
+              <span className="cp-live-val">{stats.forks}</span>
+            </div>
+            <div className="cp-live-stat">
               <span className="cp-live-label">FOLLOWERS</span>
               <span className="cp-live-val">{stats.followers}</span>
+            </div>
+            <div className="cp-live-stat">
+              <span className="cp-live-label">FOLLOWING</span>
+              <span className="cp-live-val">{stats.following}</span>
+            </div>
+            <div className="cp-live-stat">
+              <span className="cp-live-label">GISTS</span>
+              <span className="cp-live-val">{stats.gists}</span>
             </div>
           </div>
         </div>
@@ -260,7 +347,7 @@ export default function GitHubPage() {
                       <span className="cp-gauge-val">{g.val}</span>
                     </div>
                     <div className="cp-gauge-track">
-                      <div className="cp-gauge-fill" style={{ width: `${g.val}%` }} />
+                      <div className="cp-gauge-fill" style={{ width: `${g.pct ?? g.val}%` }} />
                     </div>
                   </div>
                 ))}
