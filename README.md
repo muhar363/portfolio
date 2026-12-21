@@ -35,6 +35,7 @@ D3 Informatics Engineering student at **Politeknik Negeri Pontianak**, maintaini
 | **WabySoft** | Multi-session WhatsApp JadiBot service built on Baileys with pairing codes, plans from free to VIP, and 1,700+ commands. | [bot.wabysoft.cloud](https://bot.wabysoft.cloud) |
 | **KyioAPI** | Free REST API gateway with 418 endpoints serving daily bot and app integrations. | [api.kyio.web.id](https://api.kyio.web.id) |
 | **muse2gate** | Self-hosted gateway to run Muse from WhatsApp, Telegram, web, and API. | [h4rcakedv/muse2gate](https://github.com/h4rcakedv/muse2gate) |
+| **agybridge** | Universal API Gateway bridging Google Antigravity to OpenAI, Gemini, and Claude formats. | [h4rcakedv/agybridge](https://github.com/h4rcakedv/agybridge) |
 
 ## Tech Stack
 

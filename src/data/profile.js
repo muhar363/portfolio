@@ -115,6 +115,21 @@ const DEFAULT_PROFILE = {
         url: "https://github.com/h4rcakedv/muse2gate",
         cta: "VIEW REPOSITORY →",
       },
+      {
+        id: "agybridge",
+        year: "'26",
+        title: "AGYBRIDGE",
+        repoPath: "h4rcakedv/agybridge",
+        summary:
+          "Universal API Gateway bridging Google Antigravity to OpenAI, Gemini, and Claude formats.",
+        tags: [
+          { tag: "PY", name: "Python" },
+          { tag: "API", name: "REST API" },
+          { tag: "AI", name: "Gateway" },
+        ],
+        url: "https://github.com/h4rcakedv/agybridge",
+        cta: "VIEW REPOSITORY →",
+      },
     ],
   },
   resume: {
@@ -137,7 +152,7 @@ const DEFAULT_PROFILE = {
       },
     ],
     projectsStory:
-      "Three live services maintained daily from Pontianak.",
+      "Four live services and open-source gateways maintained from Pontianak.",
     skillsStory:
       "Languages, runtimes, database, and server tooling used daily for bots and API gateways.",
     skillsEntries: [
@@ -167,7 +182,7 @@ const DEFAULT_PROFILE = {
         label: "Service Operations",
         meta: "ACTIVE • PONTIANAK",
         headline: "WhatsApp Bots & API Gateways",
-        detail: "Keeping WabySoft, KyioAPI, and muse2gate running for daily users.",
+        detail: "Keeping WabySoft, KyioAPI, muse2gate, and agybridge maintained for daily users.",
       },
     ],
     projectEntries: [
@@ -191,6 +206,13 @@ const DEFAULT_PROFILE = {
         headline: "Multi-Channel Muse Gateway",
         detail:
           "Self-hosted gateway to run Muse from WhatsApp, Telegram, web, and API.",
+      },
+      {
+        label: "agybridge",
+        meta: "API GATEWAY • h4rcakedv/agybridge",
+        headline: "Universal API Gateway",
+        detail:
+          "Bridges Google Antigravity to OpenAI, Gemini, and Claude API formats.",
       },
     ],
   },
@@ -230,6 +252,18 @@ const DEFAULT_PROFILE = {
         "Self-hosted gateway to run Muse from WhatsApp, Telegram, web, and API.",
       tags: ["Self-Hosted", "WhatsApp", "Telegram", "Docker"],
       url: "https://github.com/h4rcakedv/muse2gate",
+    },
+    {
+      id: "agybridge",
+      code: "04",
+      title: "agybridge",
+      category: "api",
+      year: "2026",
+      status: "LIVE",
+      summary:
+        "Universal API Gateway bridging Google Antigravity to OpenAI, Gemini, and Claude formats.",
+      tags: ["Python", "REST API", "OpenAI", "Gemini"],
+      url: "https://github.com/h4rcakedv/agybridge",
     },
   ],
   socials: {
