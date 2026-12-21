@@ -36,6 +36,7 @@ D3 Informatics Engineering student at **Politeknik Negeri Pontianak**, maintaini
 | **KyioAPI** | Free REST API gateway with 418 endpoints serving daily bot and app integrations. | [api.kyio.web.id](https://api.kyio.web.id) |
 | **muse2gate** | Self-hosted gateway to run Muse from WhatsApp, Telegram, web, and API. | [h4rcakedv/muse2gate](https://github.com/h4rcakedv/muse2gate) |
 | **agybridge** | Universal API Gateway bridging Google Antigravity to OpenAI, Gemini, and Claude formats. | [h4rcakedv/agybridge](https://github.com/h4rcakedv/agybridge) |
+| **Frieren-MD** | Modular and lightweight WhatsApp Assistant powered by AI and an RPG system. | [h4rcakedv/Frieren-MD](https://github.com/h4rcakedv/Frieren-MD) |
 
 ## Tech Stack
 

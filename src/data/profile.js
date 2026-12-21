@@ -130,6 +130,21 @@ const DEFAULT_PROFILE = {
         url: "https://github.com/h4rcakedv/agybridge",
         cta: "VIEW REPOSITORY →",
       },
+      {
+        id: "frieren-md",
+        year: "'26",
+        title: "FRIEREN-MD",
+        repoPath: "h4rcakedv/Frieren-MD",
+        summary:
+          "Modular and lightweight WhatsApp Assistant powered by AI and an RPG system.",
+        tags: [
+          { tag: "JS", name: "JavaScript" },
+          { tag: "WA", name: "WhatsApp Bot" },
+          { tag: "AI", name: "Assistant" },
+        ],
+        url: "https://github.com/h4rcakedv/Frieren-MD",
+        cta: "VIEW REPOSITORY →",
+      },
     ],
   },
   resume: {
@@ -152,7 +167,7 @@ const DEFAULT_PROFILE = {
       },
     ],
     projectsStory:
-      "Four live services and open-source gateways maintained from Pontianak.",
+      "Five live services and open-source projects maintained from Pontianak.",
     skillsStory:
       "Languages, runtimes, database, and server tooling used daily for bots and API gateways.",
     skillsEntries: [
@@ -182,7 +197,7 @@ const DEFAULT_PROFILE = {
         label: "Service Operations",
         meta: "ACTIVE • PONTIANAK",
         headline: "WhatsApp Bots & API Gateways",
-        detail: "Keeping WabySoft, KyioAPI, muse2gate, and agybridge maintained for daily users.",
+        detail: "Keeping WabySoft, KyioAPI, muse2gate, agybridge, and Frieren-MD maintained for daily users.",
       },
     ],
     projectEntries: [
@@ -213,6 +228,13 @@ const DEFAULT_PROFILE = {
         headline: "Universal API Gateway",
         detail:
           "Bridges Google Antigravity to OpenAI, Gemini, and Claude API formats.",
+      },
+      {
+        label: "Frieren-MD",
+        meta: "WA BOT • h4rcakedv/Frieren-MD",
+        headline: "Modular WhatsApp Assistant",
+        detail:
+          "Lightweight WhatsApp bot powered by AI and an advanced RPG system.",
       },
     ],
   },
@@ -264,6 +286,18 @@ const DEFAULT_PROFILE = {
         "Universal API Gateway bridging Google Antigravity to OpenAI, Gemini, and Claude formats.",
       tags: ["Python", "REST API", "OpenAI", "Gemini"],
       url: "https://github.com/h4rcakedv/agybridge",
+    },
+    {
+      id: "frieren-md",
+      code: "05",
+      title: "Frieren-MD",
+      category: "bot",
+      year: "2026",
+      status: "LIVE",
+      summary:
+        "Modular and lightweight WhatsApp Assistant powered by AI and an RPG system.",
+      tags: ["JavaScript", "WhatsApp Bot", "AI", "RPG"],
+      url: "https://github.com/h4rcakedv/Frieren-MD",
     },
   ],
   socials: {
