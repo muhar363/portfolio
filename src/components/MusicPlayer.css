@@ -1,3 +1,15 @@
+.p3m-yt-host {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  height: 2px;
+  opacity: 0.01;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+
 .p3m-dock {
   position: fixed;
   bottom: 86px;
@@ -705,6 +717,28 @@
   color: rgba(255, 255, 255, 0.72);
   flex-shrink: 0;
   transition: color 160ms var(--p3-ease);
+}
+.p3m-pl-dur-col {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 1px;
+  flex-shrink: 0;
+}
+.p3m-pl-badge {
+  font-family: var(--font-mono);
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  line-height: 1.1;
+  transition: color 160ms var(--p3-ease);
+}
+.p3m-pl-row:hover .p3m-pl-badge,
+.p3m-pl-row.active .p3m-pl-badge {
+  color: #0b1021 !important;
 }
 .p3m-sr-active-tag {
   font-family: var(--font-mono);
