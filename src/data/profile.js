@@ -5,9 +5,9 @@
  */
 const DEFAULT_PROFILE = {
   seo: {
-    title: "MUH4RHQ | API Engineer & Bot Dev",
+    title: "MUH4RHQ | Informatics Engineering Student",
     description:
-      "MUH4RHQ portfolio — D3 Informatics Engineering student at Politeknik Negeri Pontianak maintaining WhatsApp bots and APIs.",
+      "Informatics Engineering student and API developer focused on automation, messaging platforms, and developer tools.",
   },
   menuTag: {
     line1: "MUH4RHQ's",
