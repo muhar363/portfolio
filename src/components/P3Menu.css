@@ -168,33 +168,9 @@
 }
 
 @media (max-width: 768px) {
-  .p3-overlay {
-    align-items: center;
-    justify-content: center;
-  }
-  .p3-menu {
-    width: 100%;
-  }
-  .p3-label-base {
-    font-size: 46px !important;
-    letter-spacing: 1px !important;
-  }
-  .p3-skew-wrap {
-    transform: none !important;
-  }
-  .p3-shadow-tri,
-  .p3-highlight {
-    display: none !important;
-  }
-  .p3-hint-row {
-    font-size: 11px !important;
-    letter-spacing: 1.5px !important;
-  }
-}
-
-@media (max-width: 430px) {
-  .p3-label-base {
-    font-size: 38px !important;
-    letter-spacing: 0px !important;
-  }
+  .p3-overlay { align-items: center; justify-content: center; }
+  .p3-menu { width: 100%; padding: 24px; }
+  .p3-label-base { letter-spacing: 1px !important; }
+  .p3-name-tag { font-size: 54px; left: 24px; top: 14px; }
+  .p3-hint-row { font-size: 11px !important; letter-spacing: 1.5px !important; }
 }
