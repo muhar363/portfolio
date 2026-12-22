@@ -52,8 +52,10 @@ export default function P3Menu({ onNavigate, onPrefetch }) {
           const isActive = active === i;
           const dist = Math.abs(i - active);
           const opacity = isActive ? 1 : Math.max(0.5, 1 - dist * 0.2);
-          const estW = item.label.length * item.fontSize * 0.6 + 80;
-          const estH = item.fontSize * 0.94;
+          const scale = isMobile ? 0.58 : 1;
+          const fontSize = item.fontSize * scale;
+          const estW = item.label.length * fontSize * 0.6 + 80 * scale;
+          const estH = fontSize * 0.94;
           const clip = CLIP_POLY(estW, estH);
 
           return (
@@ -62,8 +64,8 @@ export default function P3Menu({ onNavigate, onPrefetch }) {
               href="#"
               className={`p3-row${isActive ? " active" : ""}`}
               style={{
-                marginRight: item.offsetX,
-                marginTop: item.offsetY,
+                marginRight: item.offsetX * scale,
+                marginTop: item.offsetY * scale,
               }}
               onClick={(e) => {
                 e.preventDefault();
@@ -93,12 +95,12 @@ export default function P3Menu({ onNavigate, onPrefetch }) {
                   aria-hidden="true"
                 />
                 <div className="p3-label-wrap" style={{ opacity }}>
-                  <span className="p3-label-base p3-label-dark" style={{ fontSize: item.fontSize }}>
+                  <span className="p3-label-base p3-label-dark" style={{ fontSize: fontSize }}>
                     {item.label}
                   </span>
                   <span
                     className="p3-label-base p3-label-bright"
-                    style={{ fontSize: item.fontSize, clipPath: clip }}
+                    style={{ fontSize: fontSize, clipPath: clip }}
                     aria-hidden="true"
                   >
                     {item.label}
